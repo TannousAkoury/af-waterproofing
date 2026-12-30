@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Website editor | AF Waterproofing</title>
+  <link rel="icon" href="../assets/af-mark.svg">
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <main id="signin">
+    <section class="welcome">
+      <a href="../index.html" class="wordmark"><img src="../assets/af-mark.svg" alt="">AF Waterproofing</a>
+      <div>
+        <p class="kicker">Website editor</p>
+        <h1>Sign in</h1>
+        <div id="offline" hidden>
+          <p>Double-click <strong>Start Admin.cmd</strong> in the AF Waterproofing folder. The editor opens in a new browser tab.</p>
+          <p>Enter the code in the launcher window. You can close that window after signing in.</p>
+          <a class="primary" href="http://127.0.0.1:4177/admin/">Open running editor →</a>
+        </div>
+        <div id="hosted">
+          <p>Manage the site with your GitHub account in Pages CMS. Select <strong>TannousAkoury/af-waterproofing</strong> after signing in.</p>
+          <a class="primary" href="https://app.pagescms.org/" rel="noopener">Open Pages CMS <span aria-hidden="true">↗</span></a>
+          <p class="hint">For local editing and live previews on Windows, double-click <strong>Start Admin.cmd</strong> in your website folder.</p>
+        </div>
+        <form id="login" hidden>
+          <p>Double-click <strong>Start Admin.cmd</strong> in the website folder to see your sign-in code.</p>
+          <label>Sign-in code<input id="code" required autocomplete="one-time-code" maxlength="32" spellcheck="false" autocapitalize="none"></label>
+          <button class="primary" type="submit">Open editor <span aria-hidden="true">→</span></button>
+          <p id="login-error" role="alert"></p>
+        </form>
+      </div>
+      <a href="../index.html" class="muted">← Back to website</a>
+    </section>
+    <div class="cover" aria-hidden="true"></div>
+  </main>
+
+  <main id="workspace" hidden>
+    <header>
+      <h1 class="wordmark"><img src="../assets/af-mark.svg" alt="">AF Waterproofing</h1>
+      <nav class="section-nav" aria-label="Administration">
+        <a href="#editor" aria-current="page">Site editor</a>
+        <a href="#visitors">Visitors</a>
+        <a href="#sheets">Google Sheets</a>
+      </nav>
+      <span id="status" role="status">Saved locally</span>
+      <button id="reset" disabled>Discard</button>
+      <button id="save" class="primary" disabled>Save changes</button>
+      <button id="logout" class="icon" title="Sign out" aria-label="Sign out">
+        <svg viewBox="0 0 24 24"><path d="M10 3H4v18h6M9 12h12m-5-5 5 5-5 5"/></svg>
+      </button>
+    </header>
+    <div class="panels" id="editor">
+      <aside aria-label="Content editor">
+        <div class="switcher">
+          <label for="page">Editing</label>
+          <select id="page"></select>
+          <button id="open-preview">Preview</button>
+        </div>
+        <div id="fields"></div>
+      </aside>
+      <section class="preview" aria-label="Live preview">
+        <div class="tools">
+          <button id="close-preview">← Edit</button>
+          <strong>Live preview</strong>
+          <div class="devices">
+            <button id="desktop" aria-pressed="true" title="Desktop preview" aria-label="Desktop preview">
+              <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+            </button>
+            <button id="phone" aria-pressed="false" title="Mobile preview" aria-label="Mobile preview">
+              <svg viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="2"/><path d="M11 19h2"/></svg>
+            </button>
+          </div>
+          <a id="visit" href="../index.html" target="_blank" rel="noopener">View saved page ↗</a>
+        </div>
+        <div id="stage"><div id="screen"><iframe title="Preview of the current page" id="frame"></iframe></div></div>
+        <p class="hint">Save updates the website files on this computer. Publish through GitHub to update the live site.</p>
+      </section>
+    </div>
+    <section class="dashboard" id="visitors" aria-labelledby="visitor-heading" hidden>
+      <div class="dash-wrap">
+        <div class="dash-heading">
+          <div><p class="kicker">Website activity</p><h2 id="visitor-heading">Visitors</h2></div>
+          <div class="dash-actions">
+            <select id="source" aria-label="Visitor data source">
+              <option value="local">Local preview</option>
+              <option value="sheets" disabled>Google Sheets</option>
+            </select>
+            <button id="refresh"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6m2-12v6h-6"/></svg>Refresh</button>
+          </div>
+        </div>
+        <div class="dash-note" id="local-info">
+          <p>Test traffic on this computer only. Counts reset when the editor server stops.</p>
+          <a href="../index.html" target="_blank" rel="noopener">Open test site ↗</a>
+        </div>
+        <p class="dash-note" id="remote-info" hidden>These visits come from the public website after deployment. Local previews are excluded.</p>
+        <p id="report-error" role="alert" class="error"></p>
+        <div id="report">
+          <div class="metrics">
+            <article class="live">
+              <h3><span class="dot"></span>Active now</h3><strong id="active">–</strong>
+              <p>Seen in the last 2 minutes</p>
+            </article>
+            <article>
+              <h3><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 4q6 3 0 7m2 3q4 1 4 6"/></svg>Visitors today</h3>
+              <strong id="today">–</strong><p>Distinct browsers since midnight</p>
+            </article>
+            <article>
+              <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Page views today</h3>
+              <strong id="views">–</strong><p>Includes repeat visits and reloads</p>
+            </article>
+          </div>
+          <div class="report-grid">
+            <article>
+              <h3>Daily visitors</h3><p>Last 7 days · Beirut time</p>
+              <div id="chart" role="list" aria-label="Daily visitor counts"></div>
+            </article>
+            <article>
+              <h3>Pages today</h3>
+              <table><thead><tr><th>Page</th><th>Active now</th><th>Views</th></tr></thead><tbody id="traffic-rows"></tbody></table>
+            </article>
+          </div>
+        </div>
+        <div class="dash-foot">
+          <span id="last-update" role="status"></span>
+          <a href="#sheets" id="sheets-link">Connect Google Sheets →</a>
+        </div>
+        <p class="hint">Estimates use a random browser ID that changes daily. Hidden tabs stop checking in. The editor and embedded previews are excluded.</p>
+      </div>
+    </section>
+    <section class="dashboard" id="sheets" aria-labelledby="sheets-heading" hidden>
+      <div class="dash-wrap">
+        <div class="dash-heading">
+          <div><p class="kicker">Data storage</p><h2 id="sheets-heading">Google Sheets</h2></div>
+          <span id="connection-status" class="connection">Not connected</span>
+        </div>
+        <p id="sheet-result" role="status" hidden></p>
+        <div id="setup" class="sheet-grid">
+          <article>
+            <h3>Prepare your spreadsheet</h3>
+            <ol>
+              <li><a href="https://sheets.new/" target="_blank" rel="noopener">Create a private spreadsheet ↗</a> in your Google account. Keep sharing set to Restricted.</li>
+              <li>Open <b>Extensions → Apps Script</b>. Replace the starter code with this script and save it.
+                <button id="copy-script">Copy Apps Script</button>
+                <textarea id="script-text" aria-label="Apps Script to copy" hidden readonly></textarea>
+              </li>
+              <li>Select <b>setup</b> and click <b>Run</b>. Review Google's permissions. Copy the private key shown in your spreadsheet.</li>
+              <li>Choose <b>Deploy → New deployment → Web app</b>. Run as yourself, allow <b>Anyone</b> to submit visits and copy the URL ending in <b>/exec</b>.</li>
+            </ol>
+          </article>
+          <article>
+            <h3>Connect your editor</h3>
+            <p>Connecting verifies the sheet and prepares the tracking address for your website. Local test traffic stays on this computer.</p>
+            <form id="connect">
+              <label>Web app URL<input type="url" id="web-app" placeholder="https://script.google.com/macros/s/…/exec" required autocomplete="off"></label>
+              <label>Private connection key<input type="password" id="sheet-key" placeholder="Paste the key from setup" required autocomplete="off"></label>
+              <button class="primary" type="submit">Verify and connect</button>
+            </form>
+            <p class="hint">Your private key stays in your Windows profile. The public URL accepts visitor events. Anyone who knows it could submit false visits. Keep the spreadsheet and key private.</p>
+          </article>
+        </div>
+        <div id="connected" hidden>
+          <div class="dash-note"><p>The editor is linked to your private spreadsheet.</p><a id="sheet-link" target="_blank" rel="noopener">Open spreadsheet ↗</a></div>
+          <div class="sheet-grid">
+            <article>
+              <h3>Website content</h3>
+              <p>Send the last saved text, links and photo paths to the AF Content tab. To edit in Sheets, change only the Value column, then load a draft here.</p>
+              <div class="dash-actions"><button class="primary" id="upload-site">Send saved content</button><button id="download-site">Load as draft</button></div>
+              <p class="hint">Save the draft in the editor after review. Images stay in the website folder. Publishing is a separate step.</p>
+            </article>
+            <article>
+              <h3>Website visitors</h3>
+              <p>After you publish the updated site, visitors will be recorded in AF Visits. The dashboard shows the last seven days.</p>
+              <a href="#visitors" id="show-remote">View visitor dashboard →</a>
+            </article>
+          </div>
+          <button id="disconnect" class="danger">Disconnect Google Sheets</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="media" aria-labelledby="library-title">
+    <div class="dialog-top">
+      <h2 id="library-title">Choose a photo</h2>
+      <button class="icon" id="close-library" aria-label="Close photos">×</button>
+    </div>
+    <div class="media-tools">
+      <input type="search" id="search" aria-label="Search photos" placeholder="Search photos">
+      <input type="file" id="upload" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+      <button id="upload-btn" class="primary">Upload photo</button>
+    </div>
+    <p id="media-message" class="hint" role="status"></p>
+    <div id="photos"></div>
+  </dialog>
+  <div id="notice" role="alert" hidden></div>
+  <script>
+    if (location.protocol === 'file:') {
+      document.querySelector('#hosted').hidden = true;
+      document.querySelector('#offline').hidden = false;
+    } else if (location.hostname === '127.0.0.1') {
+      import('./editor.mjs');
+    }
+  </script>
+</body>
+</html>

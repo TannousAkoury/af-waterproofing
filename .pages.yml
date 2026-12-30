@@ -1,0 +1,503 @@
+# Generated from admin/fields.mjs with node admin/config.mjs
+media:
+  input: assets/web
+  output: /assets/web
+content:
+  - name: website
+    label: AF Waterproofing
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: "home"
+        label: "Home"
+        type: "object"
+        required: true
+        collapsible: {"collapsed":true}
+        fields:
+          - name: "hero"
+            label: "Main banner"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"eyebrow","label":"Section label","type":"string","required":true}
+              - {"name":"title","label":"Headline, first line","type":"string","required":true}
+              - {"name":"subtitle","label":"Headline, second line","type":"string","required":false}
+              - {"name":"description","label":"Description","type":"text","required":true}
+              - name: "primary"
+                label: "Primary button"
+                type: "object"
+                required: true
+                collapsible: {"collapsed":true}
+                fields:
+                  - {"name":"label","label":"Button text","type":"string","required":true}
+                  - {"name":"link","label":"Destination","type":"string","required":true}
+              - name: "secondary"
+                label: "Secondary button"
+                type: "object"
+                required: true
+                collapsible: {"collapsed":true}
+                fields:
+                  - {"name":"label","label":"Button text","type":"string","required":true}
+                  - {"name":"link","label":"Destination","type":"string","required":true}
+          - name: "slides"
+            label: "Slideshow"
+            type: "object"
+            required: true
+            list: {"min":1,"collapsible":{"collapsed":true,"summary":"{fields.alt}"}}
+            fields:
+              - {"name":"image","label":"Photo","type":"image","required":true}
+              - {"name":"alt","label":"Image description","type":"string","required":true}
+              - {"name":"mobile","label":"Mobile photo","type":"image","required":false,"description":"If empty, the main photo is used at every screen size."}
+              - {"name":"flip","label":"Mirror photo","type":"boolean","required":false,"default":false}
+          - name: "services"
+            label: "Services section"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"eyebrow","label":"Section label","type":"string","required":true}
+              - {"name":"title","label":"Heading","type":"string","required":true}
+              - name: "button"
+                label: "Button"
+                type: "object"
+                required: true
+                collapsible: {"collapsed":true}
+                fields:
+                  - {"name":"label","label":"Button text","type":"string","required":true}
+                  - {"name":"link","label":"Destination","type":"string","required":true}
+          - name: "approach"
+            label: "Our approach"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"eyebrow","label":"Section label","type":"string","required":true}
+              - {"name":"title","label":"Heading","type":"string","required":true}
+              - {"name":"paragraph","label":"First paragraph","type":"text","required":true}
+              - {"name":"more","label":"Second paragraph","type":"text","required":false}
+              - {"name":"image","label":"Photo","type":"image","required":true}
+              - {"name":"alt","label":"Image description","type":"string","required":true}
+              - name: "button"
+                label: "Button"
+                type: "object"
+                required: true
+                collapsible: {"collapsed":true}
+                fields:
+                  - {"name":"label","label":"Button text","type":"string","required":true}
+                  - {"name":"link","label":"Destination","type":"string","required":true}
+          - name: "projects"
+            label: "Featured projects"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"eyebrow","label":"Section label","type":"string","required":true}
+              - {"name":"title","label":"Heading","type":"string","required":true}
+              - name: "button"
+                label: "Button"
+                type: "object"
+                required: true
+                collapsible: {"collapsed":true}
+                fields:
+                  - {"name":"label","label":"Button text","type":"string","required":true}
+                  - {"name":"link","label":"Destination","type":"string","required":true}
+          - name: "search"
+            label: "Search results"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"title","label":"Page title","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+      - name: "about"
+        label: "About us"
+        type: "object"
+        required: true
+        collapsible: {"collapsed":true}
+        fields:
+          - name: "intro"
+            label: "Introduction"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"eyebrow","label":"Section label","type":"string","required":true}
+              - {"name":"title","label":"Heading","type":"string","required":true}
+              - {"name":"paragraph","label":"First paragraph","type":"text","required":true}
+              - {"name":"more","label":"Second paragraph","type":"text","required":false}
+              - {"name":"image","label":"Photo","type":"image","required":true}
+              - {"name":"alt","label":"Image description","type":"string","required":true}
+              - name: "button"
+                label: "Button"
+                type: "object"
+                required: true
+                collapsible: {"collapsed":true}
+                fields:
+                  - {"name":"label","label":"Button text","type":"string","required":true}
+                  - {"name":"link","label":"Destination","type":"string","required":true}
+          - name: "approach"
+            label: "Our approach"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"eyebrow","label":"Section label","type":"string","required":true}
+              - {"name":"title","label":"Heading","type":"string","required":true}
+              - {"name":"paragraph","label":"First paragraph","type":"text","required":true}
+              - {"name":"more","label":"Second paragraph","type":"text","required":false}
+              - {"name":"image","label":"Photo","type":"image","required":true}
+              - {"name":"alt","label":"Image description","type":"string","required":true}
+              - name: "button"
+                label: "Button"
+                type: "object"
+                required: true
+                collapsible: {"collapsed":true}
+                fields:
+                  - {"name":"label","label":"Button text","type":"string","required":true}
+                  - {"name":"link","label":"Destination","type":"string","required":true}
+          - name: "search"
+            label: "Search results"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"title","label":"Page title","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+      - name: "services"
+        label: "Services"
+        type: "object"
+        required: true
+        collapsible: {"collapsed":true}
+        fields:
+          - name: "intro"
+            label: "Page header"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"eyebrow","label":"Section label","type":"string","required":true}
+              - {"name":"title","label":"Heading","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+              - {"name":"image","label":"Photo","type":"image","required":true}
+          - name: "items"
+            label: "Services"
+            type: "object"
+            required: true
+            list: {"min":1,"collapsible":{"collapsed":true,"summary":"{fields.title}"}}
+            fields:
+              - {"name":"title","label":"Service name","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+              - {"name":"image","label":"Photo","type":"image","required":true}
+              - {"name":"alt","label":"Image description","type":"string","required":true}
+              - {"name":"label","label":"Button text","type":"string","required":true,"default":"Request an inspection"}
+              - {"name":"link","label":"Custom destination","type":"string","required":false,"description":"Leave empty to open the inspection form with this service selected."}
+              - {"name":"feature","label":"Homepage order","type":"number","required":false,"default":0,"description":"Choose 1, 2 or 3 to feature this item. Leave at 0 for the regular list."}
+              - {"name":"shortTitle","label":"Homepage name","type":"string","required":false}
+              - {"name":"id","label":"Link ID","type":"string","required":true,"description":"Use lowercase letters, numbers and dashes. Keep existing IDs to preserve links."}
+          - name: "search"
+            label: "Search results"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"title","label":"Page title","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+      - name: "process"
+        label: "Our process"
+        type: "object"
+        required: true
+        collapsible: {"collapsed":true}
+        fields:
+          - name: "intro"
+            label: "Page header"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"eyebrow","label":"Section label","type":"string","required":true}
+              - {"name":"title","label":"Heading","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+              - {"name":"image","label":"Photo","type":"image","required":true}
+          - name: "steps"
+            label: "Process steps"
+            type: "object"
+            required: true
+            list: {"min":1,"collapsible":{"collapsed":true,"summary":"{fields.title}"}}
+            fields:
+              - {"name":"title","label":"Heading","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+              - {"name":"image","label":"Photo","type":"image","required":true}
+              - {"name":"alt","label":"Image description","type":"string","required":true}
+          - name: "guide"
+            label: "3D guide link"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"eyebrow","label":"Section label","type":"string","required":true}
+              - {"name":"title","label":"Heading","type":"string","required":true}
+              - name: "button"
+                label: "Button"
+                type: "object"
+                required: true
+                collapsible: {"collapsed":true}
+                fields:
+                  - {"name":"label","label":"Button text","type":"string","required":true}
+                  - {"name":"link","label":"Destination","type":"string","required":true}
+          - name: "search"
+            label: "Search results"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"title","label":"Page title","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+      - name: "projects"
+        label: "Projects"
+        type: "object"
+        required: true
+        collapsible: {"collapsed":true}
+        fields:
+          - name: "intro"
+            label: "Page header"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"eyebrow","label":"Section label","type":"string","required":true}
+              - {"name":"title","label":"Heading","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+              - {"name":"image","label":"Photo","type":"image","required":true}
+          - name: "items"
+            label: "Projects"
+            type: "object"
+            required: true
+            list: {"min":1,"collapsible":{"collapsed":true,"summary":"{fields.title}"}}
+            fields:
+              - {"name":"title","label":"Project name","type":"string","required":true}
+              - {"name":"image","label":"Photo","type":"image","required":true}
+              - {"name":"alt","label":"Image description","type":"string","required":true}
+              - {"name":"feature","label":"Homepage order","type":"number","required":false,"default":0,"description":"Choose 1, 2 or 3 to feature this item. Leave at 0 for the regular list."}
+              - {"name":"id","label":"Link ID","type":"string","required":true,"description":"Use lowercase letters, numbers and dashes. Keep existing IDs to preserve links."}
+          - name: "search"
+            label: "Search results"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"title","label":"Page title","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+      - name: "contact"
+        label: "Contact"
+        type: "object"
+        required: true
+        collapsible: {"collapsed":true}
+        fields:
+          - name: "intro"
+            label: "Introduction"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"eyebrow","label":"Section label","type":"string","required":true}
+              - {"name":"title","label":"Heading","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+              - {"name":"phoneLabel","label":"Phone label","type":"string","required":true}
+              - {"name":"chatLabel","label":"WhatsApp label","type":"string","required":true}
+              - {"name":"chat","label":"WhatsApp link text","type":"string","required":true}
+              - {"name":"emailLabel","label":"Email label","type":"string","required":true}
+              - {"name":"areaLabel","label":"Service area label","type":"string","required":true}
+              - {"name":"area","label":"Service area","type":"string","required":true}
+          - name: "form"
+            label: "Inspection form"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"title","label":"Heading","type":"string","required":true}
+              - {"name":"name","label":"Name label","type":"string","required":true}
+              - {"name":"location","label":"Location label","type":"string","required":true}
+              - {"name":"service","label":"Service label","type":"string","required":true}
+              - {"name":"general","label":"Default service","type":"string","required":true}
+              - {"name":"details","label":"Details label","type":"string","required":true}
+              - {"name":"placeholder","label":"Example message","type":"text","required":true}
+              - {"name":"submit","label":"WhatsApp button text","type":"string","required":true}
+              - {"name":"note","label":"Note below button","type":"text","required":true}
+          - name: "search"
+            label: "Search results"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"title","label":"Page title","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+      - name: "guide"
+        label: "3D guide"
+        type: "object"
+        required: true
+        collapsible: {"collapsed":true}
+        fields:
+          - name: "intro"
+            label: "Introduction"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"eyebrow","label":"Section label","type":"string","required":true}
+              - {"name":"title","label":"Heading","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+          - name: "slab"
+            label: "Concrete slab"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"title","label":"Heading","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+              - {"name":"image","label":"Fallback photo","type":"image","required":true}
+              - name: "button"
+                label: "Button"
+                type: "object"
+                required: true
+                collapsible: {"collapsed":true}
+                fields:
+                  - {"name":"label","label":"Button text","type":"string","required":true}
+                  - {"name":"link","label":"Destination","type":"string","required":true}
+          - name: "wall"
+            label: "Wall repair"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"title","label":"Heading","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+              - {"name":"image","label":"Fallback photo","type":"image","required":true}
+              - name: "button"
+                label: "Button"
+                type: "object"
+                required: true
+                collapsible: {"collapsed":true}
+                fields:
+                  - {"name":"label","label":"Button text","type":"string","required":true}
+                  - {"name":"link","label":"Destination","type":"string","required":true}
+          - name: "search"
+            label: "Search results"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"title","label":"Page title","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+      - name: "site"
+        label: "Site settings"
+        type: "object"
+        required: true
+        collapsible: {"collapsed":true}
+        fields:
+          - name: "contact"
+            label: "Contact details"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"phone","label":"Phone number","type":"string","required":true}
+              - {"name":"whatsapp","label":"WhatsApp number","type":"string","required":true}
+              - {"name":"email","label":"Email address","type":"string","required":true}
+              - {"name":"instagram","label":"Instagram URL","type":"string","required":true}
+          - name: "brand"
+            label: "Logo and name"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"name","label":"Company name","type":"string","required":true}
+              - {"name":"logo","label":"Custom logo","type":"image","required":false,"description":"Leave empty to use the original AF logo."}
+          - name: "colors"
+            label: "Colors"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"primary","label":"Buttons and links","type":"color","required":true}
+              - {"name":"accent","label":"Accent","type":"color","required":true}
+          - name: "navigation"
+            label: "Navigation"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"home","label":"Home","type":"string","required":true}
+              - {"name":"about","label":"About","type":"string","required":true}
+              - {"name":"services","label":"Services","type":"string","required":true}
+              - {"name":"process","label":"Process","type":"string","required":true}
+              - {"name":"projects","label":"Projects","type":"string","required":true}
+              - {"name":"contact","label":"Contact","type":"string","required":true}
+          - name: "banner"
+            label: "Inspection banner"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"title","label":"Heading","type":"string","required":true}
+              - {"name":"description","label":"Description","type":"text","required":true}
+              - name: "button"
+                label: "Button"
+                type: "object"
+                required: true
+                collapsible: {"collapsed":true}
+                fields:
+                  - {"name":"label","label":"Button text","type":"string","required":true}
+                  - {"name":"link","label":"Destination","type":"string","required":true}
+          - name: "footer"
+            label: "Footer"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - {"name":"description","label":"Description","type":"text","required":true}
+              - {"name":"explore","label":"Menu heading","type":"string","required":true}
+              - {"name":"services","label":"Services heading","type":"string","required":true}
+              - {"name":"contact","label":"Contact heading","type":"string","required":true}
+              - {"name":"allServices","label":"All services link","type":"string","required":true}
+              - {"name":"copyright","label":"Copyright","type":"string","required":true}
+          - name: "numbers"
+            label: "Company figures"
+            type: "object"
+            required: true
+            collapsible: {"collapsed":true}
+            fields:
+              - name: "years"
+                label: "Experience"
+                type: "object"
+                required: true
+                collapsible: {"collapsed":true}
+                fields:
+                  - {"name":"value","label":"Number","type":"string","required":true}
+                  - {"name":"label","label":"Label","type":"string","required":true}
+              - name: "repairs"
+                label: "Leaks repaired"
+                type: "object"
+                required: true
+                collapsible: {"collapsed":true}
+                fields:
+                  - {"name":"value","label":"Number","type":"string","required":true}
+                  - {"name":"label","label":"Label","type":"string","required":true}
+              - name: "projects"
+                label: "Completed projects"
+                type: "object"
+                required: true
+                collapsible: {"collapsed":true}
+                fields:
+                  - {"name":"value","label":"Number","type":"string","required":true}
+                  - {"name":"label","label":"Label","type":"string","required":true}
+              - {"name":"services","label":"Service count label","type":"string","required":true}
+              - name: "companies"
+                label: "Sister companies"
+                type: "object"
+                required: true
+                collapsible: {"collapsed":true}
+                fields:
+                  - {"name":"value","label":"Number","type":"string","required":true}
+                  - {"name":"label","label":"Label","type":"string","required":true}

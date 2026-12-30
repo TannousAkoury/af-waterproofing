@@ -1,0 +1,512 @@
+{
+  "site": {
+    "contact": {
+      "phone": "+961 71 154 244",
+      "whatsapp": "+961 71 154 244",
+      "email": "afwaterproofing@outlook.com",
+      "instagram": "https://www.instagram.com/af.waterproofing/"
+    },
+    "brand": {
+      "name": "AF Waterproofing",
+      "logo": ""
+    },
+    "navigation": {
+      "home": "Home",
+      "about": "About Us",
+      "services": "Services",
+      "process": "Our Process",
+      "projects": "Projects",
+      "contact": "Contact"
+    },
+    "banner": {
+      "title": "Need a leak inspection?",
+      "description": "Tell us where you’ve noticed water and when it first appeared.",
+      "button": {
+        "label": "Request an Inspection",
+        "link": "contact.html#inspection"
+      }
+    },
+    "footer": {
+      "description": "Waterproofing and concrete leak repair for homes and commercial buildings across Lebanon.",
+      "explore": "Explore",
+      "services": "Services",
+      "contact": "Get in touch",
+      "allServices": "All services",
+      "copyright": "© 2027 AF Waterproofing. All rights reserved."
+    },
+    "colors": {
+      "primary": "#0765d9",
+      "accent": "#40b6ff"
+    },
+    "numbers": {
+      "years": {
+        "label": "Years of Experience",
+        "value": "20"
+      },
+      "repairs": {
+        "label": "Leaks Repaired",
+        "value": "400+"
+      },
+      "projects": {
+        "label": "Projects Completed",
+        "value": "100+"
+      },
+      "services": "Specialist Services",
+      "companies": {
+        "label": "Sister Companies",
+        "value": "2"
+      }
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Residential & Commercial",
+      "title": "Waterproofing &",
+      "subtitle": "Concrete Leak Repair",
+      "description": "We trace leaks to their source and protect homes and businesses across Lebanon from water damage.",
+      "primary": {
+        "label": "Request an Inspection",
+        "link": "contact.html#inspection"
+      },
+      "secondary": {
+        "label": "Our Services",
+        "link": "#services"
+      }
+    },
+    "slides": [
+      {
+        "image": "assets/web/back.webp",
+        "alt": "An AF technician sealing a leak in a lift shaft",
+        "mobile": "assets/web/backmobile.webp",
+        "flip": false
+      },
+      {
+        "image": "assets/web/murr.webp",
+        "alt": "The finished pool at Villa El Mur",
+        "mobile": "",
+        "flip": false
+      },
+      {
+        "image": "assets/web/waterprocess.webp",
+        "alt": "A technician treating an exterior wall",
+        "mobile": "",
+        "flip": true
+      }
+    ],
+    "services": {
+      "eyebrow": "Our services",
+      "title": "Common problems we fix",
+      "button": {
+        "label": "View all services",
+        "link": "services.html"
+      }
+    },
+    "approach": {
+      "eyebrow": "Our approach",
+      "title": "Why do leaks come back?",
+      "paragraph": "A damp patch can appear metres away from the crack where water enters. Covering the stain leaves the path open for the next rainfall.",
+      "more": "We follow that path back to the source, repair the cracks and joints, then waterproof the exposed surface.",
+      "image": "assets/web/waterprocess.webp",
+      "alt": "A technician treating the wall around an exterior vent",
+      "button": {
+        "label": "See our process",
+        "link": "Process.html"
+      }
+    },
+    "projects": {
+      "eyebrow": "Featured projects",
+      "title": "Our work across Lebanon",
+      "button": {
+        "label": "View all projects",
+        "link": "projects.html"
+      }
+    },
+    "search": {
+      "title": "Waterproofing & Concrete Leak Repair in Lebanon | AF Waterproofing",
+      "description": "AF Waterproofing finds and repairs leaks in roofs, concrete, balconies, pools and basements across Lebanon. Request a site inspection."
+    }
+  },
+  "about": {
+    "intro": {
+      "eyebrow": "About us",
+      "title": "AF Waterproofing",
+      "paragraph": "We’re a team of waterproofing specialists working across Lebanon. For 20 years, we’ve helped homeowners and businesses deal with leaks in concrete, roofs, balconies and basements.",
+      "more": "Our work ranges from sealing a single crack in a home to waterproofing pools and repairing lift shafts in commercial buildings.",
+      "image": "assets/web/marinatower.webp",
+      "alt": "Two AF Waterproofing technicians arriving at Marina Towers",
+      "button": {
+        "label": "Explore our projects",
+        "link": "projects.html"
+      }
+    },
+    "approach": {
+      "eyebrow": "Our approach",
+      "title": "Every repair starts with a question",
+      "paragraph": "When does the water appear? A stain that grows after rain points us in a different direction from one that spreads after someone uses the shower.",
+      "more": "We use those clues during the inspection to trace the leak, decide what needs sealing and plan the repair around your property.",
+      "image": "assets/web/swimming.webp",
+      "alt": "An inspection at a swimming pool overlooking the Lebanese coast",
+      "button": {
+        "label": "How we work",
+        "link": "Process.html"
+      }
+    },
+    "search": {
+      "title": "About Our Team | AF Waterproofing",
+      "description": "Meet AF Waterproofing, a team with 20 years of experience repairing concrete leaks and protecting residential and commercial properties in Lebanon."
+    }
+  },
+  "services": {
+    "intro": {
+      "eyebrow": "What we do",
+      "title": "Our services",
+      "description": "From a damp wall to a leaking roof, we find where water gets in and choose a repair for that surface.",
+      "image": "assets/web/waterprocess.webp"
+    },
+    "items": [
+      {
+        "id": "concrete",
+        "title": "Concrete leak repair",
+        "description": "We trace water through slabs, ceilings and joints, then seal the points where it enters the concrete.",
+        "image": "assets/web/concreteleakrepair.webp",
+        "alt": "A technician treating leaks in a concrete ceiling",
+        "label": "Request an inspection",
+        "link": "",
+        "feature": 1,
+        "shortTitle": ""
+      },
+      {
+        "id": "roof",
+        "title": "Roof waterproofing",
+        "description": "We repair vulnerable seams and seal exposed roofs and terraces against rainwater.",
+        "image": "assets/web/roof.webp",
+        "alt": "Technicians repairing the surface of a roof terrace",
+        "label": "Request an inspection",
+        "link": "",
+        "feature": 2,
+        "shortTitle": ""
+      },
+      {
+        "id": "balcony",
+        "title": "Balcony leak repair",
+        "description": "We treat joints, floor edges and door thresholds where rain can seep into adjoining rooms.",
+        "image": "assets/web/balcony.webp",
+        "alt": "An AF technician working at a balcony door threshold",
+        "label": "Request an inspection",
+        "link": "",
+        "feature": 0,
+        "shortTitle": ""
+      },
+      {
+        "id": "crack",
+        "title": "Concrete crack repair",
+        "description": "We assess cracks in walls and floors and select a sealing method to suit the concrete and the leak.",
+        "image": "assets/web/concretecrack.webp",
+        "alt": "A crack running across a concrete floor",
+        "label": "Request an inspection",
+        "link": "",
+        "feature": 0,
+        "shortTitle": ""
+      },
+      {
+        "id": "damp",
+        "title": "Damp wall treatment",
+        "description": "We investigate damp patches and flaking paint, then treat the source of moisture in the wall.",
+        "image": "assets/web/damp.webp",
+        "alt": "Work on a damp basement wall",
+        "label": "Request an inspection",
+        "link": "",
+        "feature": 0,
+        "shortTitle": ""
+      },
+      {
+        "id": "bathroom",
+        "title": "Bathrooms & wet areas",
+        "description": "We waterproof walls and floors, paying close attention to corners, drains and pipe openings.",
+        "image": "assets/web/bathroom.webp",
+        "alt": "Two technicians inspecting a bathroom floor",
+        "label": "Request an inspection",
+        "link": "",
+        "feature": 0,
+        "shortTitle": ""
+      },
+      {
+        "id": "pool",
+        "title": "Pools & water tanks",
+        "description": "We locate leaks in pool and tank walls, seal joints and apply a waterproof lining suited to the surface.",
+        "image": "assets/web/swimming.webp",
+        "alt": "AF team member at the edge of an outdoor pool",
+        "label": "Request an inspection",
+        "link": "",
+        "feature": 3,
+        "shortTitle": "Pool waterproofing"
+      },
+      {
+        "id": "basement",
+        "title": "Basements & foundations",
+        "description": "We trace below-ground leaks and seal the cracks and joints where water seeps into the building.",
+        "image": "assets/web/basement.webp",
+        "alt": "Technicians working in a concrete basement",
+        "label": "Request an inspection",
+        "link": "",
+        "feature": 0,
+        "shortTitle": ""
+      },
+      {
+        "id": "technical",
+        "title": "Technical room leak repair",
+        "description": "We repair leaks around pipe openings, service ducts and concrete joints in plant and equipment rooms.",
+        "image": "assets/web/technicalleak.webp",
+        "alt": "A technician checking overhead pipes in a plant room",
+        "label": "Request an inspection",
+        "link": "",
+        "feature": 0,
+        "shortTitle": ""
+      },
+      {
+        "id": "lift",
+        "title": "Lift shaft waterproofing",
+        "description": "We find and seal water entry points in lift pits, including wall joints and the edges of the floor.",
+        "image": "assets/web/backmobile.webp",
+        "alt": "Inspection of the base of a lift shaft",
+        "label": "Request an inspection",
+        "link": "",
+        "feature": 0,
+        "shortTitle": ""
+      }
+    ],
+    "search": {
+      "title": "Waterproofing Services in Lebanon | AF Waterproofing",
+      "description": "Explore ten services for leaking concrete, roofs, balconies, pools, basements and other wet areas. Select a service to request an inspection."
+    }
+  },
+  "process": {
+    "intro": {
+      "eyebrow": "How we work",
+      "title": "Our process",
+      "description": "See what happens during a repair, from the first inspection to the final cleanup.",
+      "image": "assets/web/back.webp"
+    },
+    "steps": [
+      {
+        "title": "Inspection & diagnosis",
+        "description": "We ask when the leak appears, inspect the affected area and trace the path water takes into the building.",
+        "image": "assets/web/diagnosis.webp",
+        "alt": "A technician using a monitor and inspection cable"
+      },
+      {
+        "title": "Surface preparation",
+        "description": "We clean the work area, remove loose material and prepare damaged concrete, cracks and joints for repair.",
+        "image": "assets/web/surface.webp",
+        "alt": "The team preparing an outdoor concrete surface"
+      },
+      {
+        "title": "Waterproofing",
+        "description": "We seal the entry points and apply the waterproofing system selected for the surface and its exposure to water.",
+        "image": "assets/web/waterprocess.webp",
+        "alt": "A technician treating the area around an exterior vent"
+      },
+      {
+        "title": "Finishing & cleanup",
+        "description": "We check the treated area, remove equipment and clear away dust and debris before handing the space back to you.",
+        "image": "assets/web/finalcleanup.webp",
+        "alt": "A technician vacuuming the work area"
+      }
+    ],
+    "guide": {
+      "eyebrow": "3D guide",
+      "title": "How does waterproofing work?",
+      "button": {
+        "label": "Explore the 3D guide",
+        "link": "preview-3d.html"
+      }
+    },
+    "search": {
+      "title": "Our Waterproofing Process | AF Waterproofing",
+      "description": "Follow the four stages of an AF Waterproofing repair, from leak inspection and surface preparation to waterproofing and cleanup."
+    }
+  },
+  "projects": {
+    "intro": {
+      "eyebrow": "Portfolio",
+      "title": "Our projects",
+      "description": "Explore our work at private homes, commercial buildings and other sites across Lebanon.",
+      "image": "assets/web/murr.webp"
+    },
+    "items": [
+      {
+        "id": "marinatower",
+        "title": "Marina Towers",
+        "image": "assets/web/marinatower.webp",
+        "alt": "Two AF Waterproofing technicians outside Marina Towers",
+        "feature": 1
+      },
+      {
+        "id": "mtv",
+        "title": "MTV Lebanon",
+        "image": "assets/web/mtv.webp",
+        "alt": "A technician beside the AF van outside MTV Lebanon",
+        "feature": 3
+      },
+      {
+        "id": "murr",
+        "title": "Villa El Mur",
+        "image": "assets/web/murr.webp",
+        "alt": "Pool and deck overlooking the coast at Villa El Mur",
+        "feature": 2
+      },
+      {
+        "id": "faqra",
+        "title": "Faqra",
+        "image": "assets/web/faqra.webp",
+        "alt": "AF Waterproofing van below a building under construction in Faqra",
+        "feature": 0
+      },
+      {
+        "id": "sayditelborj",
+        "title": "Church of Our Lady of the Burj",
+        "image": "assets/web/sayditelborj.webp",
+        "alt": "A technician working along the stone wall of the Roman-era church",
+        "feature": 0
+      },
+      {
+        "id": "mtayleb1047",
+        "title": "Mtayleb 1047",
+        "image": "assets/web/mtayleb1047.webp",
+        "alt": "The façade and entrance to Mtayleb 1047",
+        "feature": 0
+      },
+      {
+        "id": "dbayeh",
+        "title": "Dbayeh Building, Diar El Mirr",
+        "image": "assets/web/dbayeh.webp",
+        "alt": "A technician working around a wall vent in Dbayeh",
+        "feature": 0
+      },
+      {
+        "id": "villa-debas-beqaa",
+        "title": "Villa Debas, Beqaa",
+        "image": "assets/web/villa-debas-beqaa.webp",
+        "alt": "Villa Debas viewed across a field in the Beqaa",
+        "feature": 0
+      },
+      {
+        "id": "villaberkachy",
+        "title": "Villa Berkachy, Beqaa",
+        "image": "assets/web/villaberkachy.webp",
+        "alt": "Front elevation of Villa Berkachy",
+        "feature": 0
+      },
+      {
+        "id": "chaletchidiac",
+        "title": "Chalet Chidiac, Jiwar Al Bwachek",
+        "image": "assets/web/chaletchidiac.webp",
+        "alt": "Chalet Chidiac illuminated at night",
+        "feature": 0
+      },
+      {
+        "id": "villaouaida",
+        "title": "Villa Ouaida, Jiwar Al Bwachek",
+        "image": "assets/web/villaouaida.webp",
+        "alt": "Sunset view from Villa Ouaida",
+        "feature": 0
+      },
+      {
+        "id": "baraketbuilding",
+        "title": "Baraket Building",
+        "image": "assets/web/baraketbuilding.webp",
+        "alt": "The repair team working on an exterior concrete slab",
+        "feature": 0
+      },
+      {
+        "id": "gmayelresidence",
+        "title": "Gmayel Residence",
+        "image": "assets/web/gmayelresidence.webp",
+        "alt": "Scaffolding against a stone wall at Gmayel Residence",
+        "feature": 0
+      },
+      {
+        "id": "darooun",
+        "title": "Nachar Building, Darooun Harissa",
+        "image": "assets/web/darooun.webp",
+        "alt": "An AF technician treating an interior wall at the Nachar Building",
+        "feature": 0
+      },
+      {
+        "id": "ashrafiehsp",
+        "title": "Achrafieh Swimming Pool",
+        "image": "assets/web/ashrafiehsp.webp",
+        "alt": "A technician inspecting a rooftop swimming pool in Achrafieh",
+        "feature": 0
+      },
+      {
+        "id": "residence1604",
+        "title": "Residence 1604",
+        "image": "assets/web/residence1604.webp",
+        "alt": "Concrete structure under construction at Residence 1604",
+        "feature": 0
+      }
+    ],
+    "search": {
+      "title": "Waterproofing Projects in Lebanon | AF Waterproofing",
+      "description": "Browse 16 AF Waterproofing projects across Lebanon, including Marina Towers, MTV Lebanon and Villa El Mur."
+    }
+  },
+  "contact": {
+    "intro": {
+      "eyebrow": "Contact us",
+      "title": "Talk to our team",
+      "description": "Tell us what you’ve noticed and where your property is. We’ll discuss the problem with you and arrange a site visit.",
+      "area": "Across Lebanon",
+      "chat": "Start a chat",
+      "phoneLabel": "Call us",
+      "chatLabel": "WhatsApp",
+      "emailLabel": "Email",
+      "areaLabel": "Service area"
+    },
+    "form": {
+      "title": "Request an inspection",
+      "name": "Your name",
+      "location": "Property location",
+      "service": "Service",
+      "general": "General leak inspection",
+      "details": "What’s happening?",
+      "placeholder": "For example, a damp patch appears on the ceiling after it rains.",
+      "submit": "Continue to WhatsApp",
+      "note": "Review your message and add photos in WhatsApp before sending."
+    },
+    "search": {
+      "title": "Contact Us & Request an Inspection | AF Waterproofing",
+      "description": "Contact AF Waterproofing in Lebanon by phone, email or WhatsApp to discuss your leak or request an inspection."
+    }
+  },
+  "guide": {
+    "intro": {
+      "eyebrow": "3D guide",
+      "title": "How waterproofing works",
+      "description": "Explore two ways we stop water from moving through concrete."
+    },
+    "slab": {
+      "title": "Protecting a slab",
+      "description": "A waterproof membrane forms a continuous barrier over the prepared concrete. In the model, the blue layer spreads across the slab and covers the repaired crack.",
+      "image": "assets/web/roof.webp",
+      "button": {
+        "label": "Roof waterproofing",
+        "link": "services.html#roof"
+      }
+    },
+    "wall": {
+      "title": "Sealing a wall crack",
+      "description": "The orange line shows a path through the concrete where water can seep in. The blue sealant fills the crack along its length to close that path.",
+      "image": "assets/web/waterprocess.webp",
+      "button": {
+        "label": "Concrete crack repair",
+        "link": "services.html#crack"
+      }
+    },
+    "search": {
+      "title": "How Waterproofing Works in 3D | AF Waterproofing",
+      "description": "See how concrete waterproofing and wall leak repairs work in two animated 3D demonstrations."
+    }
+  }
+}

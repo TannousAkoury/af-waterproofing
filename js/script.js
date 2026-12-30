@@ -38,8 +38,16 @@ function enableSwipe(element, changePhoto) {
   });
 }
 
-const hero = document.querySelector('.hero');
-if (hero) {
+async function startPage() {
+  await window.afReady;
+  initSlider();
+  initGallery();
+  initInspection();
+}
+
+function initSlider() {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
   const slides = [...hero.querySelectorAll('.slide')];
   const controls = hero.querySelector('.slider-controls');
   let current = 0;
@@ -55,7 +63,7 @@ if (hero) {
     controls.style.setProperty('--progress', (current + 1) * 100 / slides.length + '%');
   }
 
-  controls.hidden = false;
+  controls.hidden = slides.length < 2;
   enableSwipe(hero, showPhoto);
   controls.querySelector('.prev').addEventListener('click', () => showPhoto(-1));
   controls.querySelector('.next').addEventListener('click', () => showPhoto(1));
@@ -65,8 +73,9 @@ if (hero) {
   });
 }
 
-const viewer = document.getElementById('viewer');
-if (viewer && viewer.showModal) {
+function initGallery() {
+  const viewer = document.getElementById('viewer');
+  if (!viewer?.showModal) return;
   const photos = [...document.querySelectorAll('.project')];
   const image = viewer.querySelector('img');
   let current = 0;
@@ -103,8 +112,9 @@ if (viewer && viewer.showModal) {
   });
 }
 
-const form = document.getElementById('inspection');
-if (form) {
+function initInspection() {
+  const form = document.getElementById('inspection');
+  if (!form) return;
   const service = form.elements.service;
   const requested = new URLSearchParams(location.search).get('service');
   if ([...service.options].some(option => option.value === requested)) {
@@ -128,3 +138,5 @@ if (form) {
 
   form.hidden = false;
 }
+
+startPage();
