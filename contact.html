@@ -1,87 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact Us | AF Waterproofing</title>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us &amp; Request an Inspection | AF Waterproofing</title>
+  <meta name="description" content="Contact AF Waterproofing in Lebanon by phone, email or WhatsApp to discuss your leak or request an inspection.">
+  <link rel="icon" type="image/svg+xml" href="assets/af-mark.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/includes.js"></script>
+  <script defer src="js/script.js"></script>
 </head>
-
 <body>
-
-    <div id="navigation"></div>
-
-<section class="contact-page"style="margin-top: -30px;
-">
-  <div class="contact-left"style="
-    margin-top: 50px;
-    margin-bottom: 50px;
-">
-  <div class="home-section-title"><span class="contact-kicker">Contact Us</span></div>
-    
-    
-    <p>
-      Tell us about the problem and our team will contact you for a professional inspection.
-    </p>
-
-    <div class="contact-details">
-    <div>
-    <strong>WhatsApp</strong>
-
-    <a href="https://wa.me/96171154244" 
-       class="contact-link"
-       target="_blank">
-
-       +961 71 154 244
-
-    </a>
-</div>
-
-      <div>
-        <strong>Email</strong>
-        <span>info@afwaterproofing.com</span>
+  <noscript>
+    <nav class="wrap"><a href="index.html">AF Waterproofing</a> · <a href="about.html">About</a> · <a href="services.html">Services</a> · <a href="Process.html">Process</a> · <a href="projects.html">Projects</a> · <a href="contact.html">Contact</a></nav>
+  </noscript>
+  <main id="main">
+    <section class="tint">
+      <div class="section wrap split contact">
+        <div class="prose">
+          <p class="eyebrow">Contact us</p>
+          <h1>Talk to our team</h1>
+          <p>Tell us what you’ve noticed and where your property is. We’ll discuss the problem with you and arrange a site visit.</p>
+          <div class="contact-list">
+            <a href="tel:+96171154244"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><span>Call us<strong>+961 71 154 244</strong></span></a>
+            <a href="https://wa.me/96171154244" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg><span>WhatsApp<strong>Start a chat <svg class="icon" aria-hidden="true"><use href="#i-up-right"></use></svg></strong></span></a>
+            <a href="mailto:afwaterproofing@outlook.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span>Email<strong>afwaterproofing@outlook.com</strong></span></a>
+            <div><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg><span>Service area<strong>Across Lebanon</strong></span></div>
+          </div>
+        </div>
+        <form id="inspection" hidden>
+          <h2>Request an inspection</h2>
+          <label>Your name
+            <input name="name" type="text" autocomplete="name" placeholder="Full name" maxlength="80" required pattern=".*\S.*">
+          </label>
+          <label>Property location
+            <input name="location" type="text" autocomplete="address-level2" placeholder="Town or neighbourhood" maxlength="120" required pattern=".*\S.*">
+          </label>
+          <label>Service
+            <select name="service">
+              <option value="general">General leak inspection</option>
+              <option value="concrete">Concrete leak repair</option>
+              <option value="roof">Roof waterproofing</option>
+              <option value="balcony">Balcony leak repair</option>
+              <option value="crack">Concrete crack repair</option>
+              <option value="damp">Damp wall treatment</option>
+              <option value="bathroom">Bathrooms &amp; wet areas</option>
+              <option value="pool">Pools &amp; water tanks</option>
+              <option value="basement">Basements &amp; foundations</option>
+              <option value="technical">Technical room leak repair</option>
+              <option value="lift">Lift shaft waterproofing</option>
+            </select>
+          </label>
+          <label>What’s happening? <span>(optional)</span>
+            <textarea name="details" rows="3" maxlength="500" placeholder="For example, a damp patch appears on the ceiling after it rains."></textarea>
+          </label>
+          <button type="submit" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> Continue to WhatsApp</button>
+          <p>Review your message and add photos in WhatsApp before sending.</p>
+        </form>
       </div>
-
-      <div>
-        <strong>Location</strong>
-        <span>Lebanon — Residential & Commercial Projects</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- <div class="contact-card">
-    <h2>Request an Inspection</h2>
-    <p>Fill in the form and we will get back to you shortly.</p>
-
-    <form>
-      <div class="form-row">
-        <input type="text" placeholder="Full Name">
-        <input type="tel" placeholder="Phone Number">
-      </div>
-
-      <input type="email" placeholder="Email Address">
-
-      <select>
-        <option>Select Service</option>
-        <option>Leak Inspection</option>
-        <option>Concrete Crack Repair</option>
-        <option>Roof Waterproofing</option>
-        <option>Terrace Waterproofing</option>
-        <option>Swimming Pool Waterproofing</option>
-      </select>
-
-      <textarea placeholder="Describe the issue"></textarea>
-
-      <button type="submit">Send Request</button>
-    </form>
-  </div>
-</section> -->
-</section>
-    <div id="footer"></div>
-
-<script src="js/includes.js"></script>
-<script src="js/script.js"></script>
- 
+    </section>
+  </main>
 </body>
-
 </html>

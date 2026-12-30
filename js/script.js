@@ -1,210 +1,130 @@
+const menu = document.querySelector('.menu');
+const header = document.querySelector('.site-header');
 
-document.addEventListener("click", (event) => {
-	const menuBtn = event.target.closest(".menu-btn");
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
 
-	if (!menuBtn) {
-		return;
-	}
-
-	const siteHeader = menuBtn.closest(".site-header");
-	const nav = siteHeader ? siteHeader.querySelector(".nav") : document.querySelector(".nav");
-
-	if (nav) {
-		nav.classList.toggle("open");
-	}
+menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', event => {
+  if (!header.contains(event.target) || event.target.closest('a')) toggleMenu(false);
 });
+header.addEventListener('focusout', event => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) toggleMenu(false);
+});
+header.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+window.matchMedia('(max-width: 980px)').addEventListener('change', () => toggleMenu(false));
 
-const updateHeaderState = () => {
-	const siteHeader = document.querySelector(".site-header");
+function enableSwipe(element, changePhoto) {
+  let start;
+  element.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  element.addEventListener('touchend', event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      changePhoto(dx < 0 ? 1 : -1);
+    }
+    start = null;
+  });
+}
 
-	if (siteHeader) {
-		siteHeader.classList.toggle("scrolled", window.scrollY > 12);
-	}
-};
+const hero = document.querySelector('.hero');
+if (hero) {
+  const slides = [...hero.querySelectorAll('.slide')];
+  const controls = hero.querySelector('.slider-controls');
+  let current = 0;
 
-updateHeaderState();
-document.addEventListener("afPartialsLoaded", updateHeaderState);
-window.addEventListener("scroll", updateHeaderState, { passive: true });
+  function showPhoto(step) {
+    current = (current + step + slides.length) % slides.length;
+    slides.forEach((slide, index) => {
+      slide.classList.toggle('active', index === current);
+      slide.setAttribute('aria-hidden', String(index !== current));
+    });
+    controls.querySelector('.caption').textContent = slides[current].alt;
+    controls.querySelector('.position').textContent = String(current + 1).padStart(2, '0');
+    controls.style.setProperty('--progress', (current + 1) * 100 / slides.length + '%');
+  }
 
-// Scroll-reveal animations using IntersectionObserver
-(() => {
-	if (window.afScrollRevealReady) {
-		return;
-	}
+  controls.hidden = false;
+  enableSwipe(hero, showPhoto);
+  controls.querySelector('.prev').addEventListener('click', () => showPhoto(-1));
+  controls.querySelector('.next').addEventListener('click', () => showPhoto(1));
+  controls.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight') showPhoto(1);
+    if (event.key === 'ArrowLeft') showPhoto(-1);
+  });
+}
 
-	window.afScrollRevealReady = true;
+const viewer = document.getElementById('viewer');
+if (viewer && viewer.showModal) {
+  const photos = [...document.querySelectorAll('.project')];
+  const image = viewer.querySelector('img');
+  let current = 0;
 
-	const selectors = [
-		'.hero h1',
-		'.hero .sub',
-		'.hero p',
-		'.hero .hero-actions',
-		'.quick-services div',
-		'.solutions-head',
-		'.solution-card',
-		'.about-box',
-		'.about-box .lead',
-		'.about-features div',
-		'.about-process-card',
-		'.services-center',
-		'.service-lux-card',
-		'.services-bottom-cta',
-		'.page-hero',
-		'.page-hero h1',
-		'.page-hero p',
-		'.page-title',
-		'.lead',
-		'.contact-link',
-		'.contact-card',
-		'.contact-card input',
-		'.contact-card select',
-		'.contact-card textarea',
-		'.dark-band .kicker',
-		'.dark-band h3',
-		'.dark-band h4',
-		'.dark-band .bullets',
-		'.stat-item',
-		'.section-head',
-		'.process-card',
-		'.service-card',
-		'.gallery img',
-		'.cta h2',
-		'.cta p',
-		'.cta .hero-actions'
-	];
+  function showProject(index) {
+    current = (index + photos.length) % photos.length;
+    const photo = photos[current];
+    image.src = photo.href;
+    image.alt = photo.querySelector('img').alt;
+    viewer.querySelector('figcaption').textContent = photo.querySelector('span').textContent;
+    viewer.querySelector('.photo-index').textContent = `${current + 1} / ${photos.length}`;
+  }
 
-	const initScrollReveal = () => {
-		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const els = document.querySelectorAll(selectors.join(','));
-		els.forEach(el => el.classList.add('animate'));
+  photos.forEach((photo, index) => {
+    photo.setAttribute('aria-haspopup', 'dialog');
+    photo.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showProject(index);
+      viewer.showModal();
+    });
+  });
 
-		if (reduceMotion || !('IntersectionObserver' in window)) {
-			els.forEach(el => el.classList.add('in-view'));
-			return;
-		}
+  enableSwipe(viewer, step => showProject(current + step));
+  viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+  viewer.querySelector('.prev').addEventListener('click', () => showProject(current - 1));
+  viewer.querySelector('.next').addEventListener('click', () => showProject(current + 1));
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') showProject(current - 1);
+    if (event.key === 'ArrowRight') showProject(current + 1);
+  });
+}
 
-		const reveal = (target) => {
-			if (target.matches('.quick-services div, .about-features div')) {
-				const groupSelector = target.matches('.quick-services div') ? '.quick-services div' : '.about-features div';
-				const items = Array.from(document.querySelectorAll(groupSelector));
-				const idx = items.indexOf(target);
-				target.revealTimer = setTimeout(() => target.classList.add('in-view'), idx * 70);
-				return;
-			}
+const form = document.getElementById('inspection');
+if (form) {
+  const service = form.elements.service;
+  const requested = new URLSearchParams(location.search).get('service');
+  if ([...service.options].some(option => option.value === requested)) {
+    service.value = requested;
+  }
 
-			if (target.matches('.solution-card, .about-process-card, .service-lux-card, .bullets, .gallery img, .stat-item, .contact-link, .contact-card input, .contact-card select, .contact-card textarea')) {
-				const groupSelector = target.matches('.solution-card')
-					? '.solutions-grid .solution-card'
-					: target.matches('.about-process-card')
-						? '.about-process-grid .about-process-card'
-						: target.matches('.service-lux-card')
-							? '.services-grid .service-lux-card'
-							: target.matches('.gallery img')
-								? '.gallery img'
-								: target.matches('.stat-item')
-									? '.stats-grid .stat-item'
-									: target.matches('.contact-link')
-										? '.contact-details .contact-link'
-										: target.matches('.contact-card input, .contact-card select, .contact-card textarea')
-											? '.contact-card input, .contact-card select, .contact-card textarea'
-											: '.dark-band .bullets';
-				const items = Array.from(document.querySelectorAll(groupSelector));
-				const idx = items.indexOf(target);
-				target.revealTimer = setTimeout(() => target.classList.add('in-view'), idx * 110);
-				return;
-			}
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const message = [
+      `Hello AF Waterproofing, my name is ${data.get('name').trim()}.`,
+      `I'd like to arrange an inspection in ${data.get('location').trim()}.`,
+      `Service: ${service.selectedOptions[0].text}`,
+      data.get('details').trim()
+    ].filter(Boolean).join('\n');
+    const chat = document.querySelector('.contact-list a[href^="https://wa.me/"]');
+    const url = new URL(chat.href);
+    url.searchParams.set('text', message);
+    window.location.assign(url.href);
+  });
 
-			target.classList.add('in-view');
-		};
-
-		const reset = (target) => {
-			clearTimeout(target.revealTimer);
-			target.classList.remove('in-view');
-		};
-
-		const observer = new IntersectionObserver((entries) => {
-			entries.forEach(entry => {
-				if (entry.isIntersecting) {
-					reveal(entry.target);
-				} else {
-					reset(entry.target);
-				}
-			});
-		}, {
-			rootMargin: '0px 0px -8% 0px',
-			threshold: 0.01
-		});
-
-		els.forEach(el => observer.observe(el));
-	};
-
-	requestAnimationFrame(initScrollReveal);
-})();
-
-(() => {
-	const counters = document.querySelectorAll('[data-count]');
-	if (!counters.length) {
-		return;
-	}
-
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-	const statsSections = document.querySelectorAll('.stats-band');
-
-	const animateCounter = (counter) => {
-		const target = Number(counter.dataset.count || 0);
-		const duration = 900;
-		const start = performance.now();
-		const animationId = String(start);
-		counter.dataset.animationId = animationId;
-		counter.textContent = 0;
-
-		if (reduceMotion) {
-			counter.textContent = target;
-			return;
-		}
-
-		const tick = (now) => {
-			if (counter.dataset.animationId !== animationId) {
-				return;
-			}
-
-			const progress = Math.min((now - start) / duration, 1);
-			const eased = 1 - Math.pow(1 - progress, 3);
-			counter.textContent = Math.min(target, Math.round(target * eased));
-
-			if (progress < 1) {
-				requestAnimationFrame(tick);
-			} else {
-				counter.textContent = target;
-			}
-		};
-
-		requestAnimationFrame(tick);
-	};
-
-	const showFinalNumbers = (section) => {
-		section.querySelectorAll('[data-count]').forEach((counter) => {
-			counter.textContent = Number(counter.dataset.count || 0);
-		});
-	};
-
-	if (!('IntersectionObserver' in window)) {
-		statsSections.forEach(showFinalNumbers);
-		return;
-	}
-
-	const observer = new IntersectionObserver((entries) => {
-		entries.forEach((entry) => {
-			if (entry.isIntersecting) {
-				entry.target.querySelectorAll('[data-count]').forEach(animateCounter);
-			} else {
-				entry.target.querySelectorAll('[data-count]').forEach((counter) => {
-					counter.dataset.animationId = '';
-					counter.textContent = 0;
-				});
-			}
-		});
-	}, { threshold: 0.25 });
-
-	statsSections.forEach(section => observer.observe(section));
-})();
+  form.hidden = false;
+}
